@@ -1,6 +1,6 @@
-import {
-    type PodcastChannel,
-    type Manifest,
+import type {
+    PodcastChannel,
+    Manifest,
 } from '../../podcast';
 
 export const manifest: Manifest[] = [
