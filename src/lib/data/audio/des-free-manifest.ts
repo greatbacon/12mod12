@@ -39,7 +39,7 @@ export const manifest: Manifest[] = [
 export const channel: PodcastChannel = {
 	title: 'Designing Freedom - The CBC Lectures',
 	slug: 'DesigningFreedom_CBC_Lectures',
-	url: 'https://www.12mod12.com/audio/designingfreedom',
+	url: 'https://magi.12mod12.com/podcasts/DesigningFreedom_CBC_Lectures',
 	author: 'Stafford Beer',
 	email: 'info@cbc.ca',
 	albumImageURL: `https://magi.12mod12.com/podcasts/DesigningFreedom_CBC_Lectures/album.jpg`,
