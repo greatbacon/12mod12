@@ -1,7 +1,6 @@
 import mm from 'music-metadata';
 import fetch from 'node-fetch';
 import {readFile} from 'node:fs/promises';
-import {manifest, channel} from '$lib/data/audio/hzc-manifest.js';
 import { writeFileSync } from 'node:fs';
 
 export interface CachedFeedData {
