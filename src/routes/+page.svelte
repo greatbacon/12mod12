@@ -1,22 +1,40 @@
 <script lang="ts">
 	import {quotes} from '$lib/data/quotes';
 	import Header from '$lib/ui/Header.svelte';
+	import {onMount} from 'svelte';
 	import {fade} from 'svelte/transition';
 
 	let index = Math.floor(Math.random() * quotes.length);
 	$: quote = quotes[index];
 
-	setInterval(() => {
-		index = (index + 1) % quotes.length;
-	}, 5000);
+	// The countdown bar is only rendered in the browser, so its animationend is never missed
+	let mounted = false;
+	onMount(() => (mounted = true));
 </script>
 
 <Header />
 
 <main class="content">
 	<div class="nav">
-		<button type="button" on:click={() => (index = (index - 1) % quotes.length)}>&lt;==</button>
+		<button type="button" on:click={() => (index = (index - 1 + quotes.length) % quotes.length)}
+			>&lt;==</button
+		>
+		<span class="counter">{index + 1} / {quotes.length}</span>
 		<button type="button" on:click={() => (index = (index + 1) % quotes.length)}>==&gt;</button>
+	</div>
+	<div class="countdown">
+		{#if mounted}
+			{#key index}
+				{#each [1, 2, 3, 4, 5, 5, 4, 3, 2, 1] as seconds, i}
+					<!-- the outer pair hides after 1s, the innermost after 5s, which also advances the quote -->
+					<span
+						class="countdown_square"
+						style="animation-delay: {seconds}s"
+						on:animationend={() => i === 4 && (index = (index + 1) % quotes.length)}>■</span
+					>
+				{/each}
+			{/key}
+		{/if}
 	</div>
 	{#key quote}
 		<div class="quote_block" in:fade|local={{duration: 400}}>
@@ -48,6 +66,28 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
+	}
+	.counter {
+		min-width: 7ch;
+		font-size: 1.5em;
+		text-align: center;
+		color: #00ff00;
+		font-family: 'fixsys';
+	}
+	.countdown {
+		display: flex;
+		justify-content: center;
+		gap: 0.5em;
+		height: 1.5em;
+		color: #00ff00;
+	}
+	.countdown_square {
+		animation: hide 0s forwards;
+	}
+	@keyframes hide {
+		to {
+			visibility: hidden;
+		}
 	}
 	button {
 		width: 200px;
