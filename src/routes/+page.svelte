@@ -25,10 +25,14 @@
 	<div class="countdown">
 		{#if mounted}
 			{#key index}
-				<div
-					class="countdown_bar"
-					on:animationend={() => (index = (index + 1) % quotes.length)}
-				/>
+				{#each [1, 2, 3, 4, 5, 5, 4, 3, 2, 1] as seconds, i}
+					<!-- the outer pair hides after 1s, the innermost after 5s, which also advances the quote -->
+					<span
+						class="countdown_square"
+						style="animation-delay: {seconds}s"
+						on:animationend={() => i === 4 && (index = (index + 1) % quotes.length)}>■</span
+					>
+				{/each}
 			{/key}
 		{/if}
 	</div>
@@ -71,22 +75,18 @@
 		font-family: 'fixsys';
 	}
 	.countdown {
-		width: 500px;
-		max-width: 100%;
-		height: 6px;
-		margin: 0 auto;
+		display: flex;
+		justify-content: center;
+		gap: 0.5em;
+		height: 1.5em;
+		color: #00ff00;
 	}
-	.countdown_bar {
-		height: 100%;
-		background: #00ff00;
-		animation: countdown 5s linear forwards;
+	.countdown_square {
+		animation: hide 0s forwards;
 	}
-	@keyframes countdown {
-		from {
-			transform: scaleX(1);
-		}
+	@keyframes hide {
 		to {
-			transform: scaleX(0);
+			visibility: hidden;
 		}
 	}
 	button {
