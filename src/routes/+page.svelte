@@ -1,21 +1,28 @@
 <script lang="ts">
 	import {quotes} from '$lib/data/quotes';
 	import Header from '$lib/ui/Header.svelte';
+	import {onMount} from 'svelte';
 	import {fade} from 'svelte/transition';
 
 	let index = Math.floor(Math.random() * quotes.length);
 	$: quote = quotes[index];
 
-	setInterval(() => {
-		index = (index + 1) % quotes.length;
-	}, 5000);
+	onMount(() => {
+		const timer = setInterval(() => {
+			index = (index + 1) % quotes.length;
+		}, 5000);
+		return () => clearInterval(timer);
+	});
 </script>
 
 <Header />
 
 <main class="content">
 	<div class="nav">
-		<button type="button" on:click={() => (index = (index - 1) % quotes.length)}>&lt;==</button>
+		<button type="button" on:click={() => (index = (index - 1 + quotes.length) % quotes.length)}
+			>&lt;==</button
+		>
+		<span class="counter">{index + 1} / {quotes.length}</span>
 		<button type="button" on:click={() => (index = (index + 1) % quotes.length)}>==&gt;</button>
 	</div>
 	{#key quote}
@@ -48,6 +55,13 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
+	}
+	.counter {
+		min-width: 7ch;
+		font-size: 1.5em;
+		text-align: center;
+		color: #00ff00;
+		font-family: 'fixsys';
 	}
 	button {
 		width: 200px;
